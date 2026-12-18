@@ -65,7 +65,7 @@ e abra http://localhost:8000
 
 ## Vídeo-aulas
 
-Cada disciplina tem a aba **Vídeo-aula**, que toca o vídeo do canal Academia Foster no YouTube (precisa de internet). Os códigos dos vídeos ficam em `VIDEOS`, no fim de `js/catalogo.js`: para incluir uma aula nova, acrescente `id:'CODIGO'`, onde CODIGO é o trecho depois de `youtu.be/`. Disciplina sem código mostra "Vídeo-aula em breve".
+Cada disciplina tem a aba **Vídeo-aula**, que toca o vídeo do canal Academia Foster no YouTube (precisa de internet). Os códigos dos vídeos ficam em `VIDEOS`, no fim de `js/catalogo.js`: para incluir uma aula nova, acrescente `id:'CODIGO'`, onde CODIGO é o trecho depois de `youtu.be/`. Disciplina sem código mostra "Vídeo-aula em breve". Aulas programadas no YouTube ficam em `VIDEOS_PROGRAMADOS`, com a data: o app mostra o vídeo sozinho 10 minutos depois do horário.
 
 ## Testes
 

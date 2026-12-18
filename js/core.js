@@ -1,5 +1,5 @@
 // Núcleo do app: utilitários de desenho, estado, navegação, carregamento das disciplinas e recursos de PWA.
-const VERSAO_APP='1.9.2';
+const VERSAO_APP='1.9.3';
 const $=id=>document.getElementById(id);
 const br=(n,d=2)=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const R$=n=>'R$ '+br(n);
@@ -121,8 +121,8 @@ function qBlock(q,i,resp,onPick,orig){
   return d;
 }
 const NIVEL={facil:['Fácil','pos'],medio:['Médio','steel'],obra:['Caso de obra','amber-ink']};
-function renderVideo(m,p){const v=typeof VIDEOS!=='undefined'&&VIDEOS[m.id];
-  if(!v){p.innerHTML=`<div class="video-breve"><b>Vídeo-aula em breve</b><p>A aula em vídeo desta disciplina está sendo preparada. Enquanto isso, estude pela aba Teoria e pelos exemplos resolvidos.</p></div>`;return}
+function renderVideo(m,p){const va=videoDaAula(m.id),v=va&&va.id;
+  if(!v){const quando=va&&va.data?`Vídeo-aula no ar em ${va.data.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',timeZone:'America/Sao_Paulo'})}, às ${va.data.toLocaleTimeString('pt-BR',{hour:'numeric',timeZone:'America/Sao_Paulo'}).replace(/\D.*/,'')}h`:'Vídeo-aula em breve';p.innerHTML=`<div class="video-breve"><b>${quando}</b><p>A aula em vídeo desta disciplina está sendo preparada. Enquanto isso, estude pela aba Teoria e pelos exemplos resolvidos.</p></div>`;return}
   p.innerHTML=`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${v}?rel=0&modestbranding=1" title="Vídeo-aula: ${m.nome}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   <p class="video-nota">Precisa de internet para assistir. <a href="https://youtu.be/${v}" target="_blank" rel="noopener">Abrir no YouTube</a></p>`}
 function renderExemplos(m,p){

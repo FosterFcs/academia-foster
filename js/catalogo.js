@@ -470,4 +470,10 @@ quiz:[{p:"O que é o centroide de uma seção?",o:["O ponto de equilíbrio da á
 ];
 
 // Vídeo-aulas no YouTube (canal Academia Foster). Para incluir uma aula nova, coloque aqui o código do link youtu.be/CODIGO.
-const VIDEOS={is:'JwEcx4nBsuI',ca:'7_Q58AGMb7k',gt:'XVK2g52A3pc',hd:'8Om0HgyDGns',mc:'scWew_sg_cU',tp:'olD9dmAPC7E',or:'zVRDJ39NCq0',lj:'qHUNz6HJ19o',ma:'wHF61AL737E'};
+const VIDEOS={is:'JwEcx4nBsuI',ca:'7_Q58AGMb7k',gt:'XVK2g52A3pc',hd:'8Om0HgyDGns',mc:'scWew_sg_cU',tp:'olD9dmAPC7E',or:'zVRDJ39NCq0',lj:'qHUNz6HJ19o',ma:'wHF61AL737E',pl:'QQUkCMXubP0'};
+// Aulas programadas no YouTube: [código, data e hora em que vão ao ar]. O app só mostra o vídeo depois desse horário.
+// Se mudar a data no YouTube Studio, mude aqui também.
+const VIDEOS_PROGRAMADOS={rm:['3Bl1wqsuy9E','2026-12-18T19:00:00-03:00'],ap:['0NbMY97DLIQ','2026-12-20T19:00:00-03:00'],et:['_94xFdUgFfo','2026-12-22T19:00:00-03:00'],pi:['Af-i2GcYBeQ','2026-12-26T19:00:00-03:00'],eg:['T4MCfi5m81A','2026-12-28T19:00:00-03:00'],ac:['jl3zwF0fYDg','2026-12-30T19:00:00-03:00'],md:['selbvh3JFTw','2027-01-02T19:00:00-03:00'],rs:['fnFOZfIBk_U','2027-01-04T19:00:00-03:00'],pv:['0pdRDV3t5j8','2027-01-06T19:00:00-03:00']};
+// Devolve {id} se a aula já está no ar, {data} se está programada, ou null se ainda não existe. Espera 10 min depois do horário.
+function videoDaAula(id,agora=Date.now()){if(VIDEOS[id])return{id:VIDEOS[id]};const p=VIDEOS_PROGRAMADOS[id];if(!p)return null;
+  const t=Date.parse(p[1]);return agora>=t+600000?{id:p[0]}:{data:new Date(t)}}
