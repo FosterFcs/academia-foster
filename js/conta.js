@@ -136,7 +136,7 @@ const Conta={
         <p class="nota">Ao sair, o progresso é removido deste aparelho e continua guardado na sua conta. Entre de novo em qualquer celular ou computador para continuar de onde parou.</p>
         <h3>Seus dados</h3><p class="nota">Guardamos seu nome, seu e-mail, as respostas dos quizzes, o histórico de simulados e o projeto da Bancada SIG, só para sincronizar entre aparelhos. Se você pedir um certificado, guardamos também o nome completo e o CPF informados nele. Ninguém além de você vê esses dados. A mesma conta vale para os outros apps Foster.</p>
         <div class="presets"><button class="chip" id="ctApagar">${this.confirmaApagar?'Confirmar: apagar meus dados de estudo da nuvem':'Apagar meus dados de estudo da nuvem'}</button></div>
-        <p class="nota">Para excluir a conta inteira, escreva para comercial@fosterconstrucoes.com.br a partir do e-mail cadastrado.</p>`;
+        <p class="nota">Para excluir a conta inteira, escreva para comercial@engfoster.com.br a partir do e-mail cadastrado.</p>`;
       M.innerHTML=`<div class="mod-head"><span class="eyebrow">Minha conta</span><h2>Olá, ${esc(this.nome.split(' ')[0])}</h2></div><section class="painel">${corpo}</section>`;
       if(typeof Cert!=='undefined')Cert.painelConta(M.querySelector('.painel'));
       $('ctSync').onclick=async()=>{this.msg='';try{await this.baixar();this.msg='Sincronizado.';this.msgOk=true}catch(e){this.msg=e.message;this.msgOk=false}this.render()};

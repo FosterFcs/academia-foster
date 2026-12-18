@@ -105,7 +105,7 @@ O app funciona sem conta. Com conta, o progresso dos quizzes, o histórico de si
 
 Conteúdo didático. Os simuladores seguem as normas ABNT citadas em cada disciplina, mas não substituem projeto assinado por profissional habilitado. Confira as tabelas com a edição vigente de cada norma antes de uso profissional.
 
-Foster Engenharia & Construção · comercial@fosterconstrucoes.com.br
+Foster Engenharia & Construção · comercial@engfoster.com.br
 
 ## Certificação
 
